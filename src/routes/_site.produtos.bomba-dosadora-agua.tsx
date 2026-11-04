@@ -18,9 +18,9 @@ import { PAGES_BY_SLUG, headFor } from "@/lib/site";
 
 const page = PAGES_BY_SLUG["bomba-dosadora-agua"];
 
-const TITLE = "Bomba Dosadora de Água: Industrial e Tratamento | Vid'Água";
+const TITLE = "Bomba Dosadora de Produtos Químicos: Industrial e Tratamento | Vid'Água";
 const DESCRIPTION =
-  "Buscando bomba dosadora de água? Especialistas em bomba dosadora industrial para produtos químicos e tratamento hídrico. Consulte o preço e solicite orçamento!";
+  "Buscando bomba dosadora de produtos químicos? Especialistas em bomba dosadora industrial para produtos químicos e tratamento hídrico. Consulte o preço e solicite orçamento!";
 
 export const Route = createFileRoute("/_site/produtos/bomba-dosadora-agua")({
   head: () => headFor({ ...page, title: TITLE, description: DESCRIPTION }),
@@ -82,7 +82,7 @@ function BombaDosadoraAguaPage() {
               <div className="flex flex-col gap-6">
                 <div className="flex"><Badge>Produto</Badge></div>
                 <h1 className="font-display text-3xl font-extrabold leading-tight md:text-4xl">
-                  Bomba Dosadora de Água: Precisão para o seu Tratamento Hídrico
+                  Bomba Dosadora de Produtos Químicos: Precisão para o seu Tratamento Hídrico
                 </h1>
                 <p className="leading-relaxed text-muted">
                   A automação é o segredo para uma água de qualidade constante e segura. Seja para
@@ -91,7 +91,7 @@ function BombaDosadoraAguaPage() {
                   sanitárias e operacionais.
                 </p>
                 <p className="leading-relaxed text-muted">
-                  A <strong className="text-foreground">bomba dosadora de água</strong> é o
+                  A <strong className="text-foreground">bomba dosadora de produtos químicos</strong> é o
                   equipamento essencial para injetar a quantidade exata de produtos líquidos na sua
                   rede de abastecimento ou linha de produção. Na Vid&rsquo;Água, oferecemos
                   tecnologias de dosagem (eletromagnéticas, motorizadas e peristálticas) de alta
@@ -126,7 +126,7 @@ function BombaDosadoraAguaPage() {
                 saúde humana, alterando o sabor da água e acelerando a corrosão das tubulações.
               </p>
               <p className="leading-relaxed text-muted">
-                Com uma <strong className="text-foreground">bomba dosadora de água</strong>, o
+                Com uma <strong className="text-foreground">bomba dosadora de produtos químicos</strong>, o
                 processo se torna contínuo e proporcional. O equipamento injeta a gota exata do
                 produto necessário (como{" "}
                 <Link to="/produtos/produtos-quimicos-agua" className={inlineLink}>
