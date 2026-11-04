@@ -54,7 +54,7 @@ const aplicacoes = [
     title: "Poços artesianos",
     body: "Cloração automática assim que a bomba do poço é acionada, garantindo água tratada direto na fonte.",
     to: "/produtos/bomba-dosadora-agua",
-    linkLabel: "Conheça as bombas dosadoras de água",
+    linkLabel: "Conheça as bombas dosadoras de produtos químicos",
   },
   {
     title: "Condomínios residenciais",

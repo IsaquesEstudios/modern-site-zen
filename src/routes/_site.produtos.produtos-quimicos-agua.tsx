@@ -219,7 +219,7 @@ function ProdutosQuimicosAguaPage() {
                 A Vid&rsquo;Água oferece o pacote completo de engenharia. Além de fornecermos os
                 galões de cloro, soda ou coagulantes, nós dimensionamos e instalamos a{" "}
                 <Link to="/produtos/bomba-dosadora-agua" className={inlineLink}>
-                  bomba dosadora de água
+                  bomba dosadora de produtos químicos
                 </Link>{" "}
                 ideal e regulamos o equipamento para que a injeção seja milimetricamente
                 proporcional à sua vazão diária de água.

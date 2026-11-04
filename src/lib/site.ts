@@ -296,19 +296,20 @@ export const PAGES: PageDef[] = [
   },
   {
     slug: "bomba-dosadora-agua",
-    nav: "Bomba Dosadora de Água",
+    nav: "Bomba Dosadora de Produtos Químicos",
     type: "Produto",
     priority: "Média",
-    keyword: "bomba dosadora de água",
+    keyword: "bomba dosadora de produtos químicos",
     secondary: [
+      "bomba dosadora de água",
       "bomba dosadora industrial",
       "bomba dosadora água preço",
       "dosagem de produtos químicos",
     ],
-    title: "Bomba Dosadora de Água: Aplicações e Preço | Vid'Água",
+    title: "Bomba Dosadora de Produtos Químicos: Aplicações e Preço | Vid'Água",
     description:
       "Bombas dosadoras para dosagem precisa de produtos químicos em sistemas residenciais e industriais.",
-    h1: "Bomba Dosadora de Água",
+    h1: "Bomba Dosadora de Produtos Químicos",
     intro: "Dosagem proporcional e confiável para diferentes portes de instalação.",
     sections: [],
     related: [{ label: "Tratamento para Empresas", to: "/servicos/tratamento-de-agua-industrial" }],
@@ -757,7 +758,7 @@ export const PAGES: PageDef[] = [
     sections: [],
     related: [
       { label: "Bomba Dosadora de Cloro", to: "/produtos/bomba-dosadora-cloro" },
-      { label: "Bomba Dosadora de Água", to: "/produtos/bomba-dosadora-agua" },
+      { label: "Bomba Dosadora de Produtos Químicos", to: "/produtos/bomba-dosadora-agua" },
       { label: "Filtros de Água", to: "/produtos/filtros-de-agua" },
       { label: "Abrandador de Água", to: "/produtos/abrandador-de-agua" },
       { label: "Desmineralizador de Água", to: "/produtos/desmineralizador-de-agua" },
