@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SiteRouteImport } from './routes/_site'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SiteIndexRouteImport } from './routes/_site.index'
+import { Route as SiteSplatRouteImport } from './routes/_site.$'
 import { Route as SiteAbrandadorDeAguaRouteImport } from './routes/_site.abrandador-de-agua'
 import { Route as SiteAguaComFerroManganesRouteImport } from './routes/_site.agua-com-ferro-manganes'
 import { Route as SiteAguaDeReusoRouteImport } from './routes/_site.agua-de-reuso'
@@ -75,6 +76,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteSplatRoute = SiteSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteAbrandadorDeAguaRoute = SiteAbrandadorDeAguaRouteImport.update({
@@ -361,6 +367,7 @@ const SiteServicosTratamentoEfluentesRoute =
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/$': typeof SiteSplatRoute
   '/abrandador-de-agua': typeof SiteAbrandadorDeAguaRoute
   '/agua-com-ferro-manganes': typeof SiteAguaComFerroManganesRoute
   '/agua-de-reuso': typeof SiteAguaDeReusoRoute
@@ -414,6 +421,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/$': typeof SiteSplatRoute
   '/abrandador-de-agua': typeof SiteAbrandadorDeAguaRoute
   '/agua-com-ferro-manganes': typeof SiteAguaComFerroManganesRoute
   '/agua-de-reuso': typeof SiteAguaDeReusoRoute
@@ -470,6 +478,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_site': typeof SiteRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_site/$': typeof SiteSplatRoute
   '/_site/abrandador-de-agua': typeof SiteAbrandadorDeAguaRoute
   '/_site/agua-com-ferro-manganes': typeof SiteAguaComFerroManganesRoute
   '/_site/agua-de-reuso': typeof SiteAguaDeReusoRoute
@@ -527,6 +536,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/sitemap.xml'
+    | '/$'
     | '/abrandador-de-agua'
     | '/agua-com-ferro-manganes'
     | '/agua-de-reuso'
@@ -580,6 +590,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/sitemap.xml'
+    | '/$'
     | '/abrandador-de-agua'
     | '/agua-com-ferro-manganes'
     | '/agua-de-reuso'
@@ -635,6 +646,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_site'
     | '/sitemap.xml'
+    | '/_site/$'
     | '/_site/abrandador-de-agua'
     | '/_site/agua-com-ferro-manganes'
     | '/_site/agua-de-reuso'
@@ -716,6 +728,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/$': {
+      id: '/_site/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SiteSplatRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/abrandador-de-agua': {
@@ -1072,6 +1091,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface SiteRouteChildren {
+  SiteSplatRoute: typeof SiteSplatRoute
   SiteAbrandadorDeAguaRoute: typeof SiteAbrandadorDeAguaRoute
   SiteAguaComFerroManganesRoute: typeof SiteAguaComFerroManganesRoute
   SiteAguaDeReusoRoute: typeof SiteAguaDeReusoRoute
@@ -1124,6 +1144,7 @@ interface SiteRouteChildren {
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
+  SiteSplatRoute: SiteSplatRoute,
   SiteAbrandadorDeAguaRoute: SiteAbrandadorDeAguaRoute,
   SiteAguaComFerroManganesRoute: SiteAguaComFerroManganesRoute,
   SiteAguaDeReusoRoute: SiteAguaDeReusoRoute,

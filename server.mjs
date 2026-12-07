@@ -111,6 +111,13 @@ async function sendResponse(req, res, response) {
 
 async function handle(req, res) {
   try {
+    // Domínio sem www → endereço oficial com www (301).
+    const host = (req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().toLowerCase();
+    if (host === "vidagua.com.br") {
+      res.writeHead(301, { location: `https://www.vidagua.com.br${req.url}` });
+      res.end();
+      return;
+    }
     if (req.method === "GET" || req.method === "HEAD") {
       if (serveStatic(req, res)) return;
     }
