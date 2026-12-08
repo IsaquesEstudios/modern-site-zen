@@ -1,3 +1,4 @@
+import { submitLead } from "@/lib/lead-form";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Badge,
@@ -57,7 +58,8 @@ function ContatoPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <form className="flex flex-col gap-6">
+                <form className="flex flex-col gap-6" onSubmit={submitLead}>
+<input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <div className={field}>
                     <label className={label} htmlFor="nome">
                       Nome

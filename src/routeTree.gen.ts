@@ -42,6 +42,7 @@ import { Route as SiteTratamentoAguaRestauranteRouteImport } from './routes/_sit
 import { Route as SiteTratamentoDeAguaRouteImport } from './routes/_site.tratamento-de-agua'
 import { Route as SiteTratamentoDeAguaIndustrialRouteImport } from './routes/_site.tratamento-de-agua-industrial'
 import { Route as SiteTratamentoEfluentesRouteImport } from './routes/_site.tratamento-efluentes'
+import { Route as ApiContatoRouteImport } from './routes/api/contato'
 import { Route as Char91__componentChar93PreviewSplatRouteImport } from './routes/[__component].preview.$'
 import { Route as Char91__mockupChar93PreviewSplatRouteImport } from './routes/[__mockup].preview.$'
 import { Route as SiteProdutosIndexRouteImport } from './routes/_site.produtos.index'
@@ -240,6 +241,11 @@ const SiteTratamentoEfluentesRoute = SiteTratamentoEfluentesRouteImport.update({
   path: '/tratamento-efluentes',
   getParentRoute: () => SiteRoute,
 } as any)
+const ApiContatoRoute = ApiContatoRouteImport.update({
+  id: '/api/contato',
+  path: '/api/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char91__componentChar93PreviewSplatRoute =
   Char91__componentChar93PreviewSplatRouteImport.update({
     id: '/__component/preview/$',
@@ -397,6 +403,7 @@ export interface FileRoutesByFullPath {
   '/tratamento-de-agua': typeof SiteTratamentoDeAguaRoute
   '/tratamento-de-agua-industrial': typeof SiteTratamentoDeAguaIndustrialRoute
   '/tratamento-efluentes': typeof SiteTratamentoEfluentesRoute
+  '/api/contato': typeof ApiContatoRoute
   '/__component/preview/$': typeof Char91__componentChar93PreviewSplatRoute
   '/__mockup/preview/$': typeof Char91__mockupChar93PreviewSplatRoute
   '/produtos/abrandador-de-agua': typeof SiteProdutosAbrandadorDeAguaRoute
@@ -451,6 +458,7 @@ export interface FileRoutesByTo {
   '/tratamento-de-agua': typeof SiteTratamentoDeAguaRoute
   '/tratamento-de-agua-industrial': typeof SiteTratamentoDeAguaIndustrialRoute
   '/tratamento-efluentes': typeof SiteTratamentoEfluentesRoute
+  '/api/contato': typeof ApiContatoRoute
   '/': typeof SiteIndexRoute
   '/__component/preview/$': typeof Char91__componentChar93PreviewSplatRoute
   '/__mockup/preview/$': typeof Char91__mockupChar93PreviewSplatRoute
@@ -508,6 +516,7 @@ export interface FileRoutesById {
   '/_site/tratamento-de-agua': typeof SiteTratamentoDeAguaRoute
   '/_site/tratamento-de-agua-industrial': typeof SiteTratamentoDeAguaIndustrialRoute
   '/_site/tratamento-efluentes': typeof SiteTratamentoEfluentesRoute
+  '/api/contato': typeof ApiContatoRoute
   '/_site/': typeof SiteIndexRoute
   '/__component/preview/$': typeof Char91__componentChar93PreviewSplatRoute
   '/__mockup/preview/$': typeof Char91__mockupChar93PreviewSplatRoute
@@ -566,6 +575,7 @@ export interface FileRouteTypes {
     | '/tratamento-de-agua'
     | '/tratamento-de-agua-industrial'
     | '/tratamento-efluentes'
+    | '/api/contato'
     | '/__component/preview/$'
     | '/__mockup/preview/$'
     | '/produtos/abrandador-de-agua'
@@ -620,6 +630,7 @@ export interface FileRouteTypes {
     | '/tratamento-de-agua'
     | '/tratamento-de-agua-industrial'
     | '/tratamento-efluentes'
+    | '/api/contato'
     | '/'
     | '/__component/preview/$'
     | '/__mockup/preview/$'
@@ -676,6 +687,7 @@ export interface FileRouteTypes {
     | '/_site/tratamento-de-agua'
     | '/_site/tratamento-de-agua-industrial'
     | '/_site/tratamento-efluentes'
+    | '/api/contato'
     | '/_site/'
     | '/__component/preview/$'
     | '/__mockup/preview/$'
@@ -703,6 +715,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   SiteRoute: typeof SiteRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiContatoRoute: typeof ApiContatoRoute
   Char91__componentChar93PreviewSplatRoute: typeof Char91__componentChar93PreviewSplatRoute
   Char91__mockupChar93PreviewSplatRoute: typeof Char91__mockupChar93PreviewSplatRoute
 }
@@ -939,6 +952,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/tratamento-efluentes'
       preLoaderRoute: typeof SiteTratamentoEfluentesRouteImport
       parentRoute: typeof SiteRoute
+    }
+    '/api/contato': {
+      id: '/api/contato'
+      path: '/api/contato'
+      fullPath: '/api/contato'
+      preLoaderRoute: typeof ApiContatoRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/__component/preview/$': {
       id: '/__component/preview/$'
@@ -1208,6 +1228,7 @@ const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   SiteRoute: SiteRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiContatoRoute: ApiContatoRoute,
   Char91__componentChar93PreviewSplatRoute:
     Char91__componentChar93PreviewSplatRoute,
   Char91__mockupChar93PreviewSplatRoute: Char91__mockupChar93PreviewSplatRoute,

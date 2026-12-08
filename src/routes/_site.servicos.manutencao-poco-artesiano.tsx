@@ -1,3 +1,4 @@
+import { submitLead } from "@/lib/lead-form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Badge,
@@ -187,7 +188,8 @@ function ManutencaoPocoPage() {
 
               <Card>
                 <CardContent className="pt-6">
-                  <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
+                  <form className="flex flex-col gap-4" onSubmit={submitLead}>
+<input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                     <div className="flex flex-col gap-2">
                       <label htmlFor="responsavel" className="text-sm font-semibold">
                         Nome do responsável
