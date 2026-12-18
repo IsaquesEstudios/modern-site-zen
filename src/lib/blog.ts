@@ -8,6 +8,14 @@ import laudoImage from "@/assets/qualidade-agua-laudo.jpg";
 export const BLOG_POSTS = [
   {
     cat: "Problemas Comuns",
+    title: "Mancha amarela na privada: por que ela sempre volta e como resolver na raiz",
+    body: "Por que o vaso sanitário fica amarelado, como limpar sem riscar e como evitar novas manchas de ferro. Veja também o vídeo da Vid'Água.",
+    to: "/mancha-amarela-na-privada",
+    image: ferroHero,
+    alt: "Torneira enchendo um copo com água amarelada pela presença de ferro e manganês",
+  },
+  {
+    cat: "Problemas Comuns",
     title: "Água dura: por que o sabão não faz espuma e o chuveiro entope",
     body: "Como o excesso de cálcio e magnésio incrusta tubulações, danifica aquecedores e o que resolve o problema de forma definitiva.",
     to: "/agua-dura",

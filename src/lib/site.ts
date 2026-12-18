@@ -54,6 +54,19 @@ export const HOME: PageDef = {
 
 export const PAGES: PageDef[] = [
   {
+    slug: "mancha-amarela-na-privada",
+    nav: "Mancha Amarela na Privada",
+    type: "Blog",
+    priority: "Média",
+    keyword: "mancha amarela na privada",
+    secondary: ["vaso sanitário amarelado", "como limpar vaso sanitário", "mancha de ferrugem na privada", "ferro na água", "como evitar que a privada fique amarela", "filtro para remoção de ferro"],
+    title: "Mancha amarela na privada: causa real e como resolver | Vid'Água",
+    description: "Mancha amarela na privada que sempre volta? Entenda por que o vaso sanitário fica amarelado, como limpar sem riscar e como evitar novas manchas de ferro.",
+    h1: "Mancha amarela na privada: por que ela sempre volta e como resolver na raiz",
+    intro: "Entenda a origem das manchas, como limpar a louça sem riscar e quando analisar e tratar a água.",
+    sections: [],
+  },
+  {
     slug: "analise-de-agua",
     nav: "Análise de Água",
     type: "Serviço",

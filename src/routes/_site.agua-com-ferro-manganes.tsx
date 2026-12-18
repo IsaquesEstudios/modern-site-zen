@@ -134,6 +134,10 @@ function FerroManganesPage() {
               </p>
               <H2>Os prejuízos ocultos de não tratar a água</H2>
               <p className="leading-relaxed text-muted">
+                A louça do banheiro fica amarelada mesmo depois da limpeza? Veja nosso artigo com vídeo sobre{" "}
+                <Link to="/mancha-amarela-na-privada" className={inlineLink}>mancha amarela na privada e como evitar que ela volte</Link>.
+              </p>
+              <p className="leading-relaxed text-muted">
                 Ignorar a presença desses metais vai muito além da estética. Se você precisa de um
                 tratamento para água amarela, provavelmente já está enfrentando alguns destes
                 transtornos:
