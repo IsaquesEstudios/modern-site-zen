@@ -28,6 +28,7 @@ import { Route as SiteContatoRouteImport } from './routes/_site.contato'
 import { Route as SiteDesmineralizadorDeAguaRouteImport } from './routes/_site.desmineralizador-de-agua'
 import { Route as SiteFiltrosDeAguaRouteImport } from './routes/_site.filtros-de-agua'
 import { Route as SiteLegalizacaoPocoArtesianoRouteImport } from './routes/_site.legalizacao-poco-artesiano'
+import { Route as SiteManchaAmarelaNaPrivadaRouteImport } from './routes/_site.mancha-amarela-na-privada'
 import { Route as SiteManutencaoPocoArtesianoRouteImport } from './routes/_site.manutencao-poco-artesiano'
 import { Route as SiteManutencaoSistemasTratamentoRouteImport } from './routes/_site.manutencao-sistemas-tratamento'
 import { Route as SiteMonitoramentoQualidadeAguaRouteImport } from './routes/_site.monitoramento-qualidade-agua'
@@ -161,6 +162,12 @@ const SiteLegalizacaoPocoArtesianoRoute =
   SiteLegalizacaoPocoArtesianoRouteImport.update({
     id: '/legalizacao-poco-artesiano',
     path: '/legalizacao-poco-artesiano',
+    getParentRoute: () => SiteRoute,
+  } as any)
+const SiteManchaAmarelaNaPrivadaRoute =
+  SiteManchaAmarelaNaPrivadaRouteImport.update({
+    id: '/mancha-amarela-na-privada',
+    path: '/mancha-amarela-na-privada',
     getParentRoute: () => SiteRoute,
   } as any)
 const SiteManutencaoPocoArtesianoRoute =
@@ -389,6 +396,7 @@ export interface FileRoutesByFullPath {
   '/desmineralizador-de-agua': typeof SiteDesmineralizadorDeAguaRoute
   '/filtros-de-agua': typeof SiteFiltrosDeAguaRoute
   '/legalizacao-poco-artesiano': typeof SiteLegalizacaoPocoArtesianoRoute
+  '/mancha-amarela-na-privada': typeof SiteManchaAmarelaNaPrivadaRoute
   '/manutencao-poco-artesiano': typeof SiteManutencaoPocoArtesianoRoute
   '/manutencao-sistemas-tratamento': typeof SiteManutencaoSistemasTratamentoRoute
   '/monitoramento-qualidade-agua': typeof SiteMonitoramentoQualidadeAguaRoute
@@ -444,6 +452,7 @@ export interface FileRoutesByTo {
   '/desmineralizador-de-agua': typeof SiteDesmineralizadorDeAguaRoute
   '/filtros-de-agua': typeof SiteFiltrosDeAguaRoute
   '/legalizacao-poco-artesiano': typeof SiteLegalizacaoPocoArtesianoRoute
+  '/mancha-amarela-na-privada': typeof SiteManchaAmarelaNaPrivadaRoute
   '/manutencao-poco-artesiano': typeof SiteManutencaoPocoArtesianoRoute
   '/manutencao-sistemas-tratamento': typeof SiteManutencaoSistemasTratamentoRoute
   '/monitoramento-qualidade-agua': typeof SiteMonitoramentoQualidadeAguaRoute
@@ -502,6 +511,7 @@ export interface FileRoutesById {
   '/_site/desmineralizador-de-agua': typeof SiteDesmineralizadorDeAguaRoute
   '/_site/filtros-de-agua': typeof SiteFiltrosDeAguaRoute
   '/_site/legalizacao-poco-artesiano': typeof SiteLegalizacaoPocoArtesianoRoute
+  '/_site/mancha-amarela-na-privada': typeof SiteManchaAmarelaNaPrivadaRoute
   '/_site/manutencao-poco-artesiano': typeof SiteManutencaoPocoArtesianoRoute
   '/_site/manutencao-sistemas-tratamento': typeof SiteManutencaoSistemasTratamentoRoute
   '/_site/monitoramento-qualidade-agua': typeof SiteMonitoramentoQualidadeAguaRoute
@@ -561,6 +571,7 @@ export interface FileRouteTypes {
     | '/desmineralizador-de-agua'
     | '/filtros-de-agua'
     | '/legalizacao-poco-artesiano'
+    | '/mancha-amarela-na-privada'
     | '/manutencao-poco-artesiano'
     | '/manutencao-sistemas-tratamento'
     | '/monitoramento-qualidade-agua'
@@ -616,6 +627,7 @@ export interface FileRouteTypes {
     | '/desmineralizador-de-agua'
     | '/filtros-de-agua'
     | '/legalizacao-poco-artesiano'
+    | '/mancha-amarela-na-privada'
     | '/manutencao-poco-artesiano'
     | '/manutencao-sistemas-tratamento'
     | '/monitoramento-qualidade-agua'
@@ -673,6 +685,7 @@ export interface FileRouteTypes {
     | '/_site/desmineralizador-de-agua'
     | '/_site/filtros-de-agua'
     | '/_site/legalizacao-poco-artesiano'
+    | '/_site/mancha-amarela-na-privada'
     | '/_site/manutencao-poco-artesiano'
     | '/_site/manutencao-sistemas-tratamento'
     | '/_site/monitoramento-qualidade-agua'
@@ -853,6 +866,13 @@ declare module '@tanstack/react-router' {
       path: '/legalizacao-poco-artesiano'
       fullPath: '/legalizacao-poco-artesiano'
       preLoaderRoute: typeof SiteLegalizacaoPocoArtesianoRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/mancha-amarela-na-privada': {
+      id: '/_site/mancha-amarela-na-privada'
+      path: '/mancha-amarela-na-privada'
+      fullPath: '/mancha-amarela-na-privada'
+      preLoaderRoute: typeof SiteManchaAmarelaNaPrivadaRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/manutencao-poco-artesiano': {
@@ -1127,6 +1147,7 @@ interface SiteRouteChildren {
   SiteDesmineralizadorDeAguaRoute: typeof SiteDesmineralizadorDeAguaRoute
   SiteFiltrosDeAguaRoute: typeof SiteFiltrosDeAguaRoute
   SiteLegalizacaoPocoArtesianoRoute: typeof SiteLegalizacaoPocoArtesianoRoute
+  SiteManchaAmarelaNaPrivadaRoute: typeof SiteManchaAmarelaNaPrivadaRoute
   SiteManutencaoPocoArtesianoRoute: typeof SiteManutencaoPocoArtesianoRoute
   SiteManutencaoSistemasTratamentoRoute: typeof SiteManutencaoSistemasTratamentoRoute
   SiteMonitoramentoQualidadeAguaRoute: typeof SiteMonitoramentoQualidadeAguaRoute
@@ -1180,6 +1201,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteDesmineralizadorDeAguaRoute: SiteDesmineralizadorDeAguaRoute,
   SiteFiltrosDeAguaRoute: SiteFiltrosDeAguaRoute,
   SiteLegalizacaoPocoArtesianoRoute: SiteLegalizacaoPocoArtesianoRoute,
+  SiteManchaAmarelaNaPrivadaRoute: SiteManchaAmarelaNaPrivadaRoute,
   SiteManutencaoPocoArtesianoRoute: SiteManutencaoPocoArtesianoRoute,
   SiteManutencaoSistemasTratamentoRoute: SiteManutencaoSistemasTratamentoRoute,
   SiteMonitoramentoQualidadeAguaRoute: SiteMonitoramentoQualidadeAguaRoute,
