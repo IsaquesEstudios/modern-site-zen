@@ -39,6 +39,15 @@ function ManchaAmarelaPage() {
             <div><Badge>Problemas Comuns</Badge></div>
             <h1 className="font-display text-3xl font-extrabold leading-tight md:text-4xl">Mancha amarela na privada: por que ela sempre volta e como resolver na raiz</h1>
             <p className="text-sm text-muted">Por Vid’Água</p>
+            <img
+              src={privadaHero}
+              alt="Vaso sanitário com manchas alaranjadas de ferrugem causadas pelo ferro presente na água"
+              width={1728}
+              height={1172}
+              decoding="async"
+              fetchPriority="high"
+              className="w-full"
+            />
           </div>
         </header>
         <div className="mx-auto flex max-w-4xl flex-col gap-6 px-6 py-12">
