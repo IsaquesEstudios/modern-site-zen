@@ -1,6 +1,7 @@
 import torneiraSrc from "@/assets/agua-dura-torneira.jpg";
 const torneira = { url: torneiraSrc };
 import ferroHero from "@/assets/ferro-agua-amarela.jpg";
+import privadaHero from "@/assets/privada-amarelada-o-que-pode-ser.jpg";
 import turvaLimpa from "@/assets/agua-turva-vs-limpa.jpg";
 import contInvisivel from "@/assets/contaminacao-invisivel.jpg";
 import laudoImage from "@/assets/qualidade-agua-laudo.jpg";
@@ -11,8 +12,8 @@ export const BLOG_POSTS = [
     title: "Mancha amarela na privada: por que ela sempre volta e como resolver na raiz",
     body: "Por que o vaso sanitário fica amarelado, como limpar sem riscar e como evitar novas manchas de ferro. Veja também o vídeo da Vid'Água.",
     to: "/mancha-amarela-na-privada",
-    image: ferroHero,
-    alt: "Torneira enchendo um copo com água amarelada pela presença de ferro e manganês",
+    image: privadaHero,
+    alt: "Vaso sanitário com manchas alaranjadas de ferrugem formadas pelo ferro presente na água",
   },
   {
     cat: "Problemas Comuns",

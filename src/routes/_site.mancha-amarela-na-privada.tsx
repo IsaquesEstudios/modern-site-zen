@@ -2,7 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Badge } from "@/design-system/cozy-code-library-1062b4";
 import { CTASection } from "@/components/PageTemplate";
 import { PAGES_BY_SLUG, headFor, CONTACT } from "@/lib/site";
-import { schemasFor } from "@/lib/schema";
+import { schemasFor, SITE_URL } from "@/lib/schema";
+import privadaHero from "@/assets/privada-amarelada-o-que-pode-ser.jpg";
+
+const ogImage = `${SITE_URL}${privadaHero}`;
 
 export const Route = createFileRoute("/_site/mancha-amarela-na-privada")({
   head: () => {
@@ -11,7 +14,11 @@ export const Route = createFileRoute("/_site/mancha-amarela-na-privada")({
     const head = headFor(page);
     return {
       ...head,
-      meta: head.meta.map((tag) => "property" in tag && tag.property === "og:type" ? { ...tag, content: "article" } : tag),
+      meta: [
+        ...head.meta.map((tag) => "property" in tag && tag.property === "og:type" ? { ...tag, content: "article" } : tag),
+        { property: "og:image", content: ogImage },
+        { name: "twitter:image", content: ogImage },
+      ],
       scripts: schemasFor(page, "/mancha-amarela-na-privada", CONTACT),
     };
   },
