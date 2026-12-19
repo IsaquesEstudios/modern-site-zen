@@ -4,6 +4,7 @@ import { CTASection, Section } from "@/components/PageTemplate";
 import { PAGES_BY_SLUG, headFor, CONTACT } from "@/lib/site";
 import { schemasFor } from "@/lib/schema";
 import calcarioImage from "@/assets/calcario-na-resistencia.jpeg";
+import durezaImage from "@/assets/dureza-da-agua-na-resistencia.jpg";
 
 export const Route = createFileRoute("/_site/calcario-na-resistencia")({
   head: () => {
@@ -34,7 +35,7 @@ function CalcarioResistenciaPage() {
               <div><Badge>Problemas Comuns</Badge></div>
               <h1 className="font-display text-[length:var(--ds-space-8)] font-extrabold">Calcário na resistência: por que ela queima rápido e aumenta a conta de luz</h1>
               <p className="text-muted">Por Vid’Água</p>
-              <img src={calcarioImage} alt="Resistência elétrica em espiral coberta por uma crosta branca de calcário sobre uma bancada de madeira" width={1920} height={1080} decoding="async" fetchPriority="high" className="w-full" />
+              <img src={durezaImage} alt="Resistência de aquecimento coberta por incrustações de calcário, ao lado do texto Dureza da água" width={819} height={520} decoding="async" fetchPriority="high" className="w-full" />
             </div>
           </Section>
         </header>
@@ -49,6 +50,10 @@ function CalcarioResistenciaPage() {
             <h2 className="font-display text-[length:var(--ds-space-6)] font-bold">{"O que é essa crosta branca na resistência (e o que é água dura)?"}</h2>
             <p className="text-muted">{"Aquela camada grossa e esbranquiçada é resultado da "}<strong className="text-foreground">{"dureza da água"}</strong>{" — nome usado quando a água tem alta concentração de minerais como "}<strong className="text-foreground">{"cálcio e magnésio"}</strong>{"."}</p>
             <p className="text-muted">{"Quando essa água é aquecida, esses minerais se depositam aos poucos sobre a resistência elétrica e endurecem, formando a crosta de calcário. No comparativo do vídeo, fica bem clara a diferença entre uma resistência limpa (em bom estado) e outra tomada por incrustações."}</p>
+            <figure className="flex flex-col gap-[var(--ds-space-4)]">
+              <img src={calcarioImage} alt="Resistência elétrica em espiral coberta por uma crosta branca de calcário sobre uma bancada de madeira" width={1920} height={1080} loading="lazy" decoding="async" className="w-full" />
+              <figcaption className="text-muted">Crosta de calcário acumulada sobre a resistência elétrica, um sinal de dureza na água.</figcaption>
+            </figure>
             <h2 className="font-display text-[length:var(--ds-space-6)] font-bold">{"Por que o calcário faz a resistência queimar rápido e gastar mais energia?"}</h2>
             <p className="text-muted">{"O problema não é só estético. O calcário age como um "}<strong className="text-foreground">{"isolante térmico"}</strong>{", criando uma barreira entre o metal quente e a água. Na prática, isso gera uma reação em cadeia:"}</p>
             <ul className="flex flex-col gap-[var(--ds-space-4)] pl-[var(--ds-space-6)] list-disc text-muted"><li><strong className="text-foreground">{"Perda de eficiência:"}</strong>{" o calor demora mais para passar para a água, exigindo mais tempo de funcionamento."}</li><li><strong className="text-foreground">{"Maior gasto de energia:"}</strong>{" quanto mais esforço o equipamento faz para aquecer, maior tende a ser o impacto na conta de luz."}</li><li><strong className="text-foreground">{"Superaquecimento da peça:"}</strong>{" com o calor preso sob a crosta, a resistência trabalha superaquecida."}</li><li><strong className="text-foreground">{"Queima precoce:"}</strong>{" ao longo do tempo, esse desgaste pode gerar falhas e levar à queima da resistência muito antes do esperado."}</li></ul>
