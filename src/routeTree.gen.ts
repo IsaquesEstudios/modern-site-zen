@@ -23,6 +23,7 @@ import { Route as SiteAnaliseDeAguaRouteImport } from './routes/_site.analise-de
 import { Route as SiteBlogRouteImport } from './routes/_site.blog'
 import { Route as SiteBombaDosadoraAguaRouteImport } from './routes/_site.bomba-dosadora-agua'
 import { Route as SiteBombaDosadoraCloroRouteImport } from './routes/_site.bomba-dosadora-cloro'
+import { Route as SiteCalcarioNaResistenciaRouteImport } from './routes/_site.calcario-na-resistencia'
 import { Route as SiteContaminacaoAguaRouteImport } from './routes/_site.contaminacao-agua'
 import { Route as SiteContatoRouteImport } from './routes/_site.contato'
 import { Route as SiteDesmineralizadorDeAguaRouteImport } from './routes/_site.desmineralizador-de-agua'
@@ -137,6 +138,12 @@ const SiteBombaDosadoraCloroRoute = SiteBombaDosadoraCloroRouteImport.update({
   path: '/bomba-dosadora-cloro',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteCalcarioNaResistenciaRoute =
+  SiteCalcarioNaResistenciaRouteImport.update({
+    id: '/calcario-na-resistencia',
+    path: '/calcario-na-resistencia',
+    getParentRoute: () => SiteRoute,
+  } as any)
 const SiteContaminacaoAguaRoute = SiteContaminacaoAguaRouteImport.update({
   id: '/contaminacao-agua',
   path: '/contaminacao-agua',
@@ -391,6 +398,7 @@ export interface FileRoutesByFullPath {
   '/blog': typeof SiteBlogRoute
   '/bomba-dosadora-agua': typeof SiteBombaDosadoraAguaRoute
   '/bomba-dosadora-cloro': typeof SiteBombaDosadoraCloroRoute
+  '/calcario-na-resistencia': typeof SiteCalcarioNaResistenciaRoute
   '/contaminacao-agua': typeof SiteContaminacaoAguaRoute
   '/contato': typeof SiteContatoRoute
   '/desmineralizador-de-agua': typeof SiteDesmineralizadorDeAguaRoute
@@ -447,6 +455,7 @@ export interface FileRoutesByTo {
   '/blog': typeof SiteBlogRoute
   '/bomba-dosadora-agua': typeof SiteBombaDosadoraAguaRoute
   '/bomba-dosadora-cloro': typeof SiteBombaDosadoraCloroRoute
+  '/calcario-na-resistencia': typeof SiteCalcarioNaResistenciaRoute
   '/contaminacao-agua': typeof SiteContaminacaoAguaRoute
   '/contato': typeof SiteContatoRoute
   '/desmineralizador-de-agua': typeof SiteDesmineralizadorDeAguaRoute
@@ -506,6 +515,7 @@ export interface FileRoutesById {
   '/_site/blog': typeof SiteBlogRoute
   '/_site/bomba-dosadora-agua': typeof SiteBombaDosadoraAguaRoute
   '/_site/bomba-dosadora-cloro': typeof SiteBombaDosadoraCloroRoute
+  '/_site/calcario-na-resistencia': typeof SiteCalcarioNaResistenciaRoute
   '/_site/contaminacao-agua': typeof SiteContaminacaoAguaRoute
   '/_site/contato': typeof SiteContatoRoute
   '/_site/desmineralizador-de-agua': typeof SiteDesmineralizadorDeAguaRoute
@@ -566,6 +576,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/bomba-dosadora-agua'
     | '/bomba-dosadora-cloro'
+    | '/calcario-na-resistencia'
     | '/contaminacao-agua'
     | '/contato'
     | '/desmineralizador-de-agua'
@@ -622,6 +633,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/bomba-dosadora-agua'
     | '/bomba-dosadora-cloro'
+    | '/calcario-na-resistencia'
     | '/contaminacao-agua'
     | '/contato'
     | '/desmineralizador-de-agua'
@@ -680,6 +692,7 @@ export interface FileRouteTypes {
     | '/_site/blog'
     | '/_site/bomba-dosadora-agua'
     | '/_site/bomba-dosadora-cloro'
+    | '/_site/calcario-na-resistencia'
     | '/_site/contaminacao-agua'
     | '/_site/contato'
     | '/_site/desmineralizador-de-agua'
@@ -831,6 +844,13 @@ declare module '@tanstack/react-router' {
       path: '/bomba-dosadora-cloro'
       fullPath: '/bomba-dosadora-cloro'
       preLoaderRoute: typeof SiteBombaDosadoraCloroRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/calcario-na-resistencia': {
+      id: '/_site/calcario-na-resistencia'
+      path: '/calcario-na-resistencia'
+      fullPath: '/calcario-na-resistencia'
+      preLoaderRoute: typeof SiteCalcarioNaResistenciaRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/contaminacao-agua': {
@@ -1142,6 +1162,7 @@ interface SiteRouteChildren {
   SiteBlogRoute: typeof SiteBlogRoute
   SiteBombaDosadoraAguaRoute: typeof SiteBombaDosadoraAguaRoute
   SiteBombaDosadoraCloroRoute: typeof SiteBombaDosadoraCloroRoute
+  SiteCalcarioNaResistenciaRoute: typeof SiteCalcarioNaResistenciaRoute
   SiteContaminacaoAguaRoute: typeof SiteContaminacaoAguaRoute
   SiteContatoRoute: typeof SiteContatoRoute
   SiteDesmineralizadorDeAguaRoute: typeof SiteDesmineralizadorDeAguaRoute
@@ -1196,6 +1217,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteBlogRoute: SiteBlogRoute,
   SiteBombaDosadoraAguaRoute: SiteBombaDosadoraAguaRoute,
   SiteBombaDosadoraCloroRoute: SiteBombaDosadoraCloroRoute,
+  SiteCalcarioNaResistenciaRoute: SiteCalcarioNaResistenciaRoute,
   SiteContaminacaoAguaRoute: SiteContaminacaoAguaRoute,
   SiteContatoRoute: SiteContatoRoute,
   SiteDesmineralizadorDeAguaRoute: SiteDesmineralizadorDeAguaRoute,

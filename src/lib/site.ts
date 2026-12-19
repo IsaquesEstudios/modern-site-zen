@@ -54,6 +54,19 @@ export const HOME: PageDef = {
 
 export const PAGES: PageDef[] = [
   {
+    slug: "calcario-na-resistencia",
+    nav: "Calcário na Resistência",
+    type: "Blog",
+    priority: "Média",
+    keyword: "calcário na resistência",
+    secondary: ["crosta branca na resistência", "resistência queimando rápido", "água dura", "resistência queimando toda hora", "gasto de energia", "incrustação na resistência", "tratamento de água dura"],
+    title: "Calcário na resistência: por que queima rápido e como evitar | Vid'Água",
+    description: "Aquela crosta branca na resistência faz o equipamento gastar mais energia e queimar rápido. Entenda o que é água dura e como resolver o problema na raiz.",
+    h1: "Calcário na resistência: por que ela queima rápido e aumenta a conta de luz",
+    intro: "Entenda como a água dura causa incrustações e como proteger a resistência com análise e tratamento da água.",
+    sections: [],
+  },
+  {
     slug: "mancha-amarela-na-privada",
     nav: "Mancha Amarela na Privada",
     type: "Blog",

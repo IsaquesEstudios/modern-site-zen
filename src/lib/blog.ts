@@ -5,8 +5,17 @@ import privadaHero from "@/assets/privada-amarelada-o-que-pode-ser.jpg";
 import turvaLimpa from "@/assets/agua-turva-vs-limpa.jpg";
 import contInvisivel from "@/assets/contaminacao-invisivel.jpg";
 import laudoImage from "@/assets/qualidade-agua-laudo.jpg";
+import calcarioImage from "@/assets/calcario-na-resistencia.jpeg";
 
 export const BLOG_POSTS = [
+  {
+    cat: "Problemas Comuns",
+    title: "Calcário na resistência: por que ela queima rápido e aumenta a conta de luz",
+    body: "A crosta branca na resistência pode indicar água dura. Entenda as causas das incrustações e como evitar trocas repetidas e perda de eficiência.",
+    to: "/calcario-na-resistencia",
+    image: calcarioImage,
+    alt: "Resistência elétrica em espiral coberta por uma crosta branca de calcário sobre uma bancada de madeira",
+  },
   {
     cat: "Problemas Comuns",
     title: "Mancha amarela na privada: por que ela sempre volta e como resolver na raiz",
