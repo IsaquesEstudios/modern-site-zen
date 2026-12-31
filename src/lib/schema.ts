@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from "@/lib/blog";
+import type { Cartao } from "@/lib/postagens";
 import logoSrc from "@/assets/vidagua-logo.png";
 const logo = { url: logoSrc };
 
@@ -74,8 +75,7 @@ export function serviceSchema(p: SchemaPage, path: string) {
   };
 }
 
-export function articleSchema(p: SchemaPage, path: string) {
-  const post = BLOG_POSTS.find((b) => b.to === path);
+export function articleSchema(p: SchemaPage, path: string, post: Cartao | undefined = BLOG_POSTS.find((b) => b.to === path)) {
   if (!post) return null;
   return {
     "@context": "https://schema.org",
@@ -86,6 +86,7 @@ export function articleSchema(p: SchemaPage, path: string) {
     url: abs(path),
     mainEntityOfPage: abs(path),
     inLanguage: "pt-BR",
+    ...(post.date && { datePublished: post.date, dateModified: post.date }),
     author: { "@type": "Organization", name: "Vid'Água", url: SITE_URL },
     publisher: { "@type": "Organization", name: "Vid'Água", logo: { "@type": "ImageObject", url: abs(logo.url) } },
   };
@@ -107,11 +108,11 @@ export function breadcrumbSchema(p: SchemaPage, path: string) {
 const BUSINESS_SLUGS = ["", "sobre", "contato"];
 
 /** Blocos JSON-LD apropriados para a página. */
-export function schemasFor(p: SchemaPage, path: string, contact: Contact) {
+export function schemasFor(p: SchemaPage, path: string, contact: Contact, post?: Cartao) {
   const out: object[] = [];
   if (BUSINESS_SLUGS.includes(p.slug)) out.push(localBusinessSchema(contact));
   if (p.type === "Serviço") out.push(serviceSchema(p, path));
-  const article = articleSchema(p, path);
+  const article = articleSchema(p, path, post);
   if (article) out.push(article);
   if (p.type === "Serviço" || p.type === "Produto" || article) out.push(breadcrumbSchema(p, path));
   return out.map((s) => ({ type: "application/ld+json", children: JSON.stringify(s) }));

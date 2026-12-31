@@ -47,6 +47,7 @@ import { Route as SiteTratamentoEfluentesRouteImport } from './routes/_site.trat
 import { Route as ApiContatoRouteImport } from './routes/api/contato'
 import { Route as Char91__componentChar93PreviewSplatRouteImport } from './routes/[__component].preview.$'
 import { Route as Char91__mockupChar93PreviewSplatRouteImport } from './routes/[__mockup].preview.$'
+import { Route as SiteBlogSlugRouteImport } from './routes/_site.blog_.$slug'
 import { Route as SiteProdutosIndexRouteImport } from './routes/_site.produtos.index'
 import { Route as SiteProdutosAbrandadorDeAguaRouteImport } from './routes/_site.produtos.abrandador-de-agua'
 import { Route as SiteProdutosAguaDestiladaRouteImport } from './routes/_site.produtos.agua-destilada'
@@ -272,6 +273,11 @@ const Char91__mockupChar93PreviewSplatRoute =
     path: '/__mockup/preview/$',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SiteBlogSlugRoute = SiteBlogSlugRouteImport.update({
+  id: '/blog_/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteProdutosIndexRoute = SiteProdutosIndexRouteImport.update({
   id: '/produtos/',
   path: '/produtos/',
@@ -422,6 +428,7 @@ export interface FileRoutesByFullPath {
   '/api/contato': typeof ApiContatoRoute
   '/__component/preview/$': typeof Char91__componentChar93PreviewSplatRoute
   '/__mockup/preview/$': typeof Char91__mockupChar93PreviewSplatRoute
+  '/blog/$slug': typeof SiteBlogSlugRoute
   '/produtos/abrandador-de-agua': typeof SiteProdutosAbrandadorDeAguaRoute
   '/produtos/agua-destilada': typeof SiteProdutosAguaDestiladaRoute
   '/produtos/bomba-dosadora-agua': typeof SiteProdutosBombaDosadoraAguaRoute
@@ -480,6 +487,7 @@ export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
   '/__component/preview/$': typeof Char91__componentChar93PreviewSplatRoute
   '/__mockup/preview/$': typeof Char91__mockupChar93PreviewSplatRoute
+  '/blog/$slug': typeof SiteBlogSlugRoute
   '/produtos/abrandador-de-agua': typeof SiteProdutosAbrandadorDeAguaRoute
   '/produtos/agua-destilada': typeof SiteProdutosAguaDestiladaRoute
   '/produtos/bomba-dosadora-agua': typeof SiteProdutosBombaDosadoraAguaRoute
@@ -540,6 +548,7 @@ export interface FileRoutesById {
   '/_site/': typeof SiteIndexRoute
   '/__component/preview/$': typeof Char91__componentChar93PreviewSplatRoute
   '/__mockup/preview/$': typeof Char91__mockupChar93PreviewSplatRoute
+  '/_site/blog_/$slug': typeof SiteBlogSlugRoute
   '/_site/produtos/abrandador-de-agua': typeof SiteProdutosAbrandadorDeAguaRoute
   '/_site/produtos/agua-destilada': typeof SiteProdutosAguaDestiladaRoute
   '/_site/produtos/bomba-dosadora-agua': typeof SiteProdutosBombaDosadoraAguaRoute
@@ -600,6 +609,7 @@ export interface FileRouteTypes {
     | '/api/contato'
     | '/__component/preview/$'
     | '/__mockup/preview/$'
+    | '/blog/$slug'
     | '/produtos/abrandador-de-agua'
     | '/produtos/agua-destilada'
     | '/produtos/bomba-dosadora-agua'
@@ -658,6 +668,7 @@ export interface FileRouteTypes {
     | '/'
     | '/__component/preview/$'
     | '/__mockup/preview/$'
+    | '/blog/$slug'
     | '/produtos/abrandador-de-agua'
     | '/produtos/agua-destilada'
     | '/produtos/bomba-dosadora-agua'
@@ -717,6 +728,7 @@ export interface FileRouteTypes {
     | '/_site/'
     | '/__component/preview/$'
     | '/__mockup/preview/$'
+    | '/_site/blog_/$slug'
     | '/_site/produtos/abrandador-de-agua'
     | '/_site/produtos/agua-destilada'
     | '/_site/produtos/bomba-dosadora-agua'
@@ -1014,6 +1026,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91__mockupChar93PreviewSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_site/blog_/$slug': {
+      id: '/_site/blog_/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof SiteBlogSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/produtos/': {
       id: '/_site/produtos/'
       path: '/produtos'
@@ -1184,6 +1203,7 @@ interface SiteRouteChildren {
   SiteTratamentoDeAguaIndustrialRoute: typeof SiteTratamentoDeAguaIndustrialRoute
   SiteTratamentoEfluentesRoute: typeof SiteTratamentoEfluentesRoute
   SiteIndexRoute: typeof SiteIndexRoute
+  SiteBlogSlugRoute: typeof SiteBlogSlugRoute
   SiteProdutosAbrandadorDeAguaRoute: typeof SiteProdutosAbrandadorDeAguaRoute
   SiteProdutosAguaDestiladaRoute: typeof SiteProdutosAguaDestiladaRoute
   SiteProdutosBombaDosadoraAguaRoute: typeof SiteProdutosBombaDosadoraAguaRoute
@@ -1239,6 +1259,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteTratamentoDeAguaIndustrialRoute: SiteTratamentoDeAguaIndustrialRoute,
   SiteTratamentoEfluentesRoute: SiteTratamentoEfluentesRoute,
   SiteIndexRoute: SiteIndexRoute,
+  SiteBlogSlugRoute: SiteBlogSlugRoute,
   SiteProdutosAbrandadorDeAguaRoute: SiteProdutosAbrandadorDeAguaRoute,
   SiteProdutosAguaDestiladaRoute: SiteProdutosAguaDestiladaRoute,
   SiteProdutosBombaDosadoraAguaRoute: SiteProdutosBombaDosadoraAguaRoute,

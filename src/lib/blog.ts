@@ -7,7 +7,10 @@ import contInvisivel from "@/assets/contaminacao-invisivel.jpg";
 import laudoImage from "@/assets/qualidade-agua-laudo.jpg";
 import calcarioImage from "@/assets/calcario-na-resistencia.jpeg";
 
-export const BLOG_POSTS = [
+import { cartao, POSTAGENS, type Cartao } from "./postagens";
+
+/** Guias feitos à mão, cada um com a própria página. */
+const GUIAS: Cartao[] = [
   {
     cat: "Problemas Comuns",
     title: "Calcário na resistência: por que ela queima rápido e aumenta a conta de luz",
@@ -64,4 +67,7 @@ export const BLOG_POSTS = [
     image: laudoImage,
     alt: "Copo de amostra de água ao lado de laudo técnico e lupa em bancada de laboratório",
   },
-] as const;
+];
+
+/** As postagens do painel entram sozinhas, na frente dos guias. */
+export const BLOG_POSTS: Cartao[] = [...POSTAGENS.map(cartao), ...GUIAS];

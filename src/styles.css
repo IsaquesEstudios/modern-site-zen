@@ -18,3 +18,32 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Texto das postagens do painel: chega em HTML simples e segue o visual dos guias. */
+.postagem {
+  color: var(--color-muted);
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+.postagem > * + * { margin-top: 1.25rem; }
+.postagem :is(h2, h3) {
+  font-family: var(--font-display);
+  color: var(--color-foreground);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.postagem h2 { font-size: 1.625rem; margin-top: 3rem; }
+.postagem h3 { font-size: 1.25rem; margin-top: 2rem; }
+.postagem strong { color: var(--color-foreground); }
+.postagem a { color: var(--color-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.postagem :is(ul, ol) { padding-left: 1.5rem; }
+.postagem ul { list-style: disc; }
+.postagem ol { list-style: decimal; }
+.postagem li + li { margin-top: 0.5rem; }
+.postagem figure { margin-block: 2.5rem; }
+.postagem img { width: 100%; height: auto; }
+.postagem blockquote { border: 1px solid var(--color-border); padding: 1.25rem 1.5rem; }
+.postagem table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; }
+.postagem :is(th, td) { border: 1px solid var(--color-border); padding: 0.75rem 1rem; text-align: left; vertical-align: top; min-width: 8rem; }
+.postagem th { color: var(--color-foreground); font-weight: 700; }
