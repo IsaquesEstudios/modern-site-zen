@@ -39,6 +39,8 @@
     "build:dev": "vite build --mode development",
     "dev": "vite dev",
     "lint": "eslint .",
+    "montar": "npm run build && node cloudflare/preparar.mjs",
+    "publicar": "npm run montar && npx wrangler@4 deploy -c dist/server/wrangler.json",
     "preview": "vite preview"
   },
   "sideEffects": false,
